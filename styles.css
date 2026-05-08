@@ -17,24 +17,64 @@ body {
 }
 
 /* ================= HEADER ================= */
-header {
-  width: 100%;
-  background-color: #ffffff;
-  position: relative;
-  z-index: 1000;
+.top-bar {
+  background: #073580;
+  color: #fff;
+  padding: 8px 0;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-header::after {
+.top-bar-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.top-info {
+  display: flex;
+  gap: 25px;
+}
+
+.top-info a {
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s ease;
+}
+
+.top-info a i {
+  color: #FFC50F;
+}
+
+.top-info a:hover {
+  color: #FFC50F;
+}
+
+.main-header {
+  width: 100%;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.main-header::after {
   content: '';
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
   height: 5px;
-  background: linear-gradient(90deg, #FFC50F, #807407, #FFC50F);
+  background: linear-gradient(90deg, #FFC50F, #073580, #FFC50F);
   background-size: 200% 100%;
   animation: flowGradient 3s linear infinite;
-  z-index: 10;
 }
 
 @keyframes flowGradient {
@@ -47,106 +87,86 @@ header::after {
   }
 }
 
-/* Main container */
 .header-container {
-  width: 100%;
-  max-width: 1600px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 15px 25px;
+  padding: 0 20px;
+  height: 90px;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   position: relative;
 }
 
-/* Logo styling with overflow */
-header a {
+.header-logo {
+  position: relative;
+  z-index: 1001;
+}
+
+.header-logo a {
   display: block;
-  background: #fff;
+  background: #ffffff;
   padding: 15px;
-  position: relative;
-  z-index: 20;
-  /* This margin-bottom makes the container "think" the logo is shorter, 
-     causing it to overflow below the header's edge */
-  margin-bottom: -50px;
-  transition: transform 0.3s ease;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  transform: translateY(-5px);
+  /* Moves it slightly up into the header space but keeps the hanging effect */
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-top: none;
 }
 
-/* Border only for the part outside the header */
-header a::before {
-  content: "";
-  position: absolute;
-  top: 70px;
-  /* Preserving user's alignment */
-  left: 0;
-  right: 0;
-  bottom: 0;
-  /* Using a mask trick to create an animated gradient border */
-  background: linear-gradient(90deg, #FFC50F, #807407, #FFC50F);
-  background-size: 200% 100%;
-  animation: flowGradient 3s linear infinite;
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  padding: 5px;
-  /* Border thickness */
-  padding-top: 0;
-  /* No top border */
-  pointer-events: none;
-}
-
-header a:hover {
-  transform: translateY(5px);
-}
-
-header img {
-  width: 100%;
-  max-width: 135px;
+.header-logo img {
+  height: 105px;
+  width: auto;
+  margin-top: 50px;
   display: block;
 }
 
-/* ================= LOGO GROUP ================= */
-.header-group {
-  width: fit-content;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
+.header-logo a:hover {
+  transform: translateY(0px);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
 }
 
-.header-group a img {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+.header-actions .btn-apply {
+  background: #073580;
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  border: 2px solid #073580;
+  box-shadow: 0 5px 15px rgba(7, 53, 128, 0.2);
 }
 
-.header-group a img:hover {
-  opacity: 0.8;
+.header-actions .btn-apply:hover {
+  background: #FFC50F;
+  color: #073580;
+  border-color: #FFC50F;
   transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 197, 15, 0.3);
 }
 
-@media (max-width: 1025px) {
+@media (max-width: 768px) {
+  .top-bar {
+    display: none;
+  }
 
   .header-container {
-    padding: 10px 20px;
+    height: 70px;
   }
 
-  header a {
-    margin-bottom: -40px;
+  .header-logo img {
+    height: 75px;
   }
 
-  header img {
-    width: 100%;
-    max-width: 100px;
-    display: block;
+  .header-actions .btn-apply {
+    padding: 8px 18px;
+    font-size: 12px;
   }
-
-  /* Border only for the part outside the header */
-  header a::before {
-    top: 62px;
-
-  }
-
 }
 
 @media (max-width: 580px) {
@@ -157,7 +177,7 @@ header img {
 
   header a {
     padding: 10px;
-    margin-bottom: -30px;
+    margin-bottom: -10px;
   }
 
   header::after {
@@ -166,7 +186,7 @@ header img {
 
   header img {
     width: 100%;
-    max-width: 80px;
+    max-width: 100px;
     display: block;
   }
 
@@ -368,14 +388,18 @@ header img {
   left: 10px;
   width: 150px;
   height: 150px;
-  background: #ffd95e;
+  background: linear-gradient(135deg, #ffd95e, #ffc50f);
   border-radius: 50%;
   padding: 25px;
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: 0 10px 20px rgba(255, 197, 15, 0.3);
-  z-index: 2;
+  box-shadow:
+    0 10px 20px rgba(255, 197, 15, 0.3),
+    inset -5px -5px 15px rgba(0, 0, 0, 0.1),
+    inset 5px 5px 15px rgba(255, 255, 255, 0.4);
+  z-index: 3;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .yellow-badge img {
@@ -389,14 +413,23 @@ header img {
   position: absolute;
   bottom: -100px;
   right: -105px;
-  /* Centered at the bottom */
-  background: #174692;
-  padding: 10px;
-  border-radius: 15px;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #174692, #073580);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow:
+    10px 15px 35px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
   max-width: 280px;
-  z-index: 2;
+  z-index: 3;
   text-align: center;
+  transform: perspective(1000px) rotateY(15deg) rotateX(5deg);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.experience-card:hover {
+  transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-10px);
+  box-shadow: 20px 25px 50px rgba(0, 0, 0, 0.4);
 }
 
 .excellence-logo {
@@ -467,55 +500,68 @@ header img {
   font-size: 16px;
   line-height: 1.8;
   color: #555;
-  margin-bottom: 40px;
+  margin-bottom: 20px;
   text-align: justify;
 }
 
 .philosophy-points {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 20px;
 }
 
 .point-item {
   display: flex;
   gap: 20px;
-  align-items: flex-start;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
 }
 
 .point-icon {
-  width: 50px;
-  height: 50px;
+  width: 60px;
+  height: 60px;
   background: #FFC50F;
-  border-radius: 8px;
+  border-radius: 12px;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-shrink: 0;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
 }
 
 .point-icon img {
-  width: 30px;
-  height: 30px;
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
 }
 
 .point-text h3 {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
-  color: #073580;
-  margin-bottom: 8px;
+  background: linear-gradient(180deg, #ffef0a 0%, #db9106 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 5px;
+  font-family: 'Poppins', sans-serif;
 }
 
 .point-text p,
-li {
-  font-size: 14px;
-  color: #666;
+.point-text li {
+  font-size: 15px;
+  color: #475569;
   line-height: 1.6;
   margin: 0;
 }
 
+.point-text ul {
+  padding-left: 18px;
+  margin-top: 8px;
+}
+
 .point-text li {
-  margin-left: 10px;
+  margin-bottom: 5px;
 }
 
 /* Responsive Styles */
@@ -547,10 +593,6 @@ li {
     margin: 0 auto;
   }
 
-  .about-description {
-    text-align: center;
-  }
-
   .point-item {
     text-align: left;
   }
@@ -567,17 +609,15 @@ li {
     padding: 20px;
     top: -70px;
     left: 20px;
-  }
-
-  .yellow-badge img {
-    width: 100%;
-    height: 100%;
+    transform: perspective(1000px) rotateY(-10deg) rotateX(5deg);
   }
 
   .experience-card {
     padding: 15px;
     max-width: 200px;
     right: -10px;
+    bottom: -60px;
+    transform: perspective(1000px) rotateY(10deg) rotateX(3deg);
   }
 }
 
@@ -725,7 +765,7 @@ li {
 
 /* Left image panel */
 .profile-img-wrap {
-  flex: 0 0 170px;
+  flex: 0 0 200px;
   position: relative;
   overflow: hidden;
   background: #073580;
@@ -874,10 +914,7 @@ li {
     text-align: left;
   }
 
-  .leaders-row {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
+
 
   .profile-card {
     flex-direction: column;
@@ -886,7 +923,7 @@ li {
   .profile-img-wrap {
     flex: none;
     width: 100%;
-    height: 220px;
+    height: 250px;
   }
 
   .profile-img-wrap::after {
@@ -905,16 +942,17 @@ li {
     padding: 25px 20px;
   }
 
+  .leaders-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
   .chairman-card .message-label {
     font-size: 1.2rem;
   }
 
   .profile-body {
     padding: 18px 16px;
-  }
-
-  .profile-img-wrap {
-    height: 180px;
   }
 }
 
@@ -1271,7 +1309,7 @@ li {
 
 .achievement-content {
   display: grid;
-  grid-template-columns: 1fr 80px;
+  /*grid-template-columns: 1fr 80px;*/
   padding: 25px;
   gap: 15px;
   flex: 1;
@@ -1569,7 +1607,7 @@ li {
 }
 
 .brand-col .footer-logo {
-  height: 60px;
+  height: 100px;
   width: fit-content;
   filter: brightness(0) invert(1);
   margin-bottom: 25px;
@@ -1669,7 +1707,7 @@ li {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #FFC50F;
+  color: #bf701c;
   text-decoration: none;
   font-size: 12px;
   font-weight: 600;
@@ -1724,6 +1762,13 @@ li {
     grid-template-columns: 1fr 1fr;
     gap: 40px;
   }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
 }
 
 @media screen and (max-width: 768px) {
@@ -1735,7 +1780,7 @@ li {
 @media screen and (max-width: 580px) {
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 50px;
+    gap: 20px;
   }
 
   .brand-col {
@@ -1749,12 +1794,7 @@ li {
   }
 
   .footer-col {
-    text-align: center;
     align-items: center;
-  }
-
-  .footer-campus-item p {
-    justify-content: center;
   }
 
   .bottom-content {

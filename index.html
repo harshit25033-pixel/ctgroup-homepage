@@ -12,11 +12,27 @@
 </head>
 
 <body>
-    <header>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="top-info">
+                <a href="tel:18001372227"><i class="fas fa-phone-alt"></i> 1800-137-2227</a>
+                <a href="mailto:admissions@ctgroup.in"><i class="fas fa-envelope"></i> admissions@ctgroup.in</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="main-header">
         <div class="header-container">
-            <a href="https://www.ctgroup.in/" target="_blank">
-                <img src="./logo/ct group .png" alt="CT Group">
-            </a>
+            <div class="header-logo">
+                <a href="https://www.ctgroup.in/" target="_blank">
+                    <img src="./logo/ct group .png" alt="CT Group">
+                </a>
+            </div>
+            <div class="header-actions">
+                <a href="#" class="btn-apply">APPLY NOW</a>
+            </div>
         </div>
     </header>
 
@@ -132,19 +148,26 @@
                 </p>
 
                 <div class="philosophy-points">
+                    <!-- Vision Card -->
                     <div class="point-item">
-                        <div class="point-icon"><img src="./logo/vision.png" alt="check"></div>
+                        <div class="point-icon">
+                            <img src="./logo/vision.png" alt="Vision Icon">
+                        </div>
                         <div class="point-text">
-                            <h3>Our Vision</h3>
-                            <p>To deliver industry oriented transformative education to all members of social strata.
-                            </p>
+                            <h3>Our <span>Vision</span></h3>
+                            <p>To deliver industry-oriented transformative education to all members of the social
+                                strata.</p>
                         </div>
                     </div>
+
+                    <!-- Mission Card -->
                     <div class="point-item">
-                        <div class="point-icon"><img src="./logo/target.png" alt="check"></div>
+                        <div class="point-icon">
+                            <img src="./logo/target.png" alt="Mission Icon">
+                        </div>
                         <div class="point-text">
-                            <h3>Our Mission</h3>
-                            <ul class="point-text">
+                            <h3>Our <span>Mission</span></h3>
+                            <ul>
                                 <li>Nurture academics-driven research, intellectual curiosity, and social
                                     responsibility.</li>
                                 <li>Be a globally recognized university offering experiential education.</li>
@@ -509,7 +532,7 @@
                                     <h3>National Excellence Award in Education 2024</h3>
                                     <a href="#" class="btn-read-more">READ MORE <span class="arrow">➔</span></a>
                                 </div>
-                                <div class="achievement-right">
+                                <!--<div class="achievement-right">
                                     <div class="achievement-date">
                                         <div class="date-icon">
                                             <svg viewBox="0 0 24 24" width="20" height="20">
@@ -520,7 +543,7 @@
                                         <span class="day">15, Oct</span>
                                         <span class="year">2024</span>
                                     </div>
-                                </div>
+                                </div>-->
                             </div>
                         </div>
                     </div>
@@ -542,7 +565,7 @@
                                     <h3>Ranked Top 10 Private Universities in North India</h3>
                                     <a href="#" class="btn-read-more">READ MORE <span class="arrow">➔</span></a>
                                 </div>
-                                <div class="achievement-right">
+                                <!--<div class="achievement-right">
                                     <div class="achievement-date">
                                         <div class="date-icon">
                                             <svg viewBox="0 0 24 24" width="20" height="20">
@@ -553,7 +576,7 @@
                                         <span class="day">02, Sep</span>
                                         <span class="year">2024</span>
                                     </div>
-                                </div>
+                                </div>-->
                             </div>
                         </div>
                     </div>
@@ -575,7 +598,7 @@
                                     <h3>Innovation Hub Launched in Collaboration with Industry Leaders</h3>
                                     <a href="#" class="btn-read-more">READ MORE <span class="arrow">➔</span></a>
                                 </div>
-                                <div class="achievement-right">
+                                <!--<div class="achievement-right">
                                     <div class="achievement-date">
                                         <div class="date-icon">
                                             <svg viewBox="0 0 24 24" width="20" height="20">
@@ -586,7 +609,40 @@
                                         <span class="day">28, Aug</span>
                                         <span class="year">2024</span>
                                     </div>
+                                </div>-->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Achievement Card 4 -->
+                    <div class="swiper-slide">
+                        <div class="achievement-card">
+                            <div class="achievement-img">
+                                <img src="./images/banner2.webp" alt="Achievement 3">
+                            </div>
+                            <div class="achievement-content">
+                                <div class="achievement-left">
+                                    <div class="achievement-location">
+                                        <svg viewBox="0 0 24 24" width="16" height="16">
+                                            <path fill="currentColor"
+                                                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                                        </svg>
+                                        <span>Maqsudan Campus, Jalandhar</span>
+                                    </div>
+                                    <h3>Innovation Hub Launched in Collaboration with Industry Leaders</h3>
+                                    <a href="#" class="btn-read-more">READ MORE <span class="arrow">➔</span></a>
                                 </div>
+                                <!--<div class="achievement-right">
+                                    <div class="achievement-date">
+                                        <div class="date-icon">
+                                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                                <path fill="currentColor"
+                                                    d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z" />
+                                            </svg>
+                                        </div>
+                                        <span class="day">28, Aug</span>
+                                        <span class="year">2024</span>
+                                    </div>
+                                </div>-->
                             </div>
                         </div>
                     </div>
@@ -603,7 +659,7 @@
             <div class="footer-grid">
                 <!-- Column 1: Brand -->
                 <div class="footer-col brand-col">
-                    <img src="logo/logo.png" alt="CT Group Logo" class="footer-logo">
+                    <img src="logo/CT-GROUP.png" alt="CT Group Logo" class="footer-logo">
                     <p class="footer-desc">A pioneer in quality education for over two decades, fostering excellence and
                         innovation across Punjab.</p>
                     <div class="social-links">
@@ -693,11 +749,6 @@
             <div class="footer-bottom">
                 <div class="bottom-content">
                     <p>&copy; 2026 CT Group of Institutions | All Rights Reserved</p>
-                    <div class="bottom-links">
-                        <a href="#">Privacy Policy</a>
-                        <a href="#">Terms & Conditions</a>
-                        <a href="#">Sitemap</a>
-                    </div>
                 </div>
             </div>
         </div>
